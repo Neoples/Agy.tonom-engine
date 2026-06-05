@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonom Engine — Kontrol Paneli</title>
+    <meta name="description" content="Çoklu ajan orkestrasyon kontrol paneli">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="css/main.css?v=1.0.2">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Header -->
+        <header class="header" id="header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">AUTONOM ENGINE</span>
+                    <span class="logo-version">v0.1</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <button class="btn btn-create" id="btn-create-agent" onclick="showCreateModal()">
+                    <span>＋</span> Yeni Ajan
+                </button>
+            </div>
+            <div class="header-right">
+                <span id="connection-status" class="status-disconnected">○ Bağlantı bekleniyor</span>
+                <span id="session-timer" class="session-timer">⏱ 00:00:00</span>
+            </div>
+        </header>
+
+        <!-- Ajan Haritası (Sol) -->
+        <section class="agent-map" id="agent-map-container">
+            <div class="section-label">AJAN HARİTASI</div>
+        </section>
+
+        <!-- Aktivite Akışı (Orta) -->
+        <section class="activity-stream" id="activity-stream-container">
+            <div class="section-label">AKTİVİTE AKIŞI</div>
+            <div class="stream-header">
+                <span class="stream-title">⚡ Aktivite Akışı</span>
+                <div class="stream-filters">
+                    <button class="filter-btn active" data-filter="all">🔄 Tümü</button>
+                    <button class="filter-btn" data-filter="edits">✏️ Düzenleme</button>
+                    <button class="filter-btn" data-filter="tools">🔧 Tool</button>
+                    <button class="filter-btn" data-filter="errors">⛔ Hata</button>
+                </div>
+            </div>
+            <div class="stream-list" id="stream-list"></div>
+        </section>
+
+        <!-- Ajan Detay (Sağ) -->
+        <aside class="sidebar" id="sidebar-container">
+            <div class="section-label">AJAN DETAY</div>
+            <div class="sidebar-empty">
+                <div class="empty-icon">◇</div>
+                <p>Detay görmek için haritadan bir ajan seçin</p>
+            </div>
+        </aside>
+
+        <!-- İzin Kartları (Alt) -->
+        <section class="permission-bar" id="permission-bar">
+            <div class="perm-empty">Bekleyen izin isteği yok</div>
+        </section>
+
+        <!-- Metrik Bar (En Alt) -->
+        <footer class="metrics-bar" id="metrics-bar">
+            <span>📊 Toplam: <strong>0</strong> ajan</span>
+            <span class="sep">│</span>
+            <span>🟢 <strong>0</strong> aktif</span>
+            <span>🟣 <strong>0</strong> bekliyor</span>
+            <span>🔵 <strong>0</strong> tamamlandı</span>
+            <span class="sep">│</span>
+            <span>🪙 <strong>0</strong> token</span>
+        </footer>
+    </div>
+
+    <!-- Ajan Oluşturma Modalı -->
+    <div class="modal-overlay" id="create-modal" style="display:none">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yeni Ajan Oluştur</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="form-group">
+                <label>Şablon:</label>
+                <select id="modal-template">
+                    <option value="denetci">🔍 Denetçi — Metin denetimi</option>
+                    <option value="harmonizator">✏️ Harmonizatör — Düzeltme uygulama</option>
+                    <option value="reviewer">✅ Reviewer — Kalite kontrol</option>
+                    <option value="explorer">🔭 Explorer — Araştırma</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Ajan İsmi (Opsiyonel):</label>
+                <input id="modal-name" type="text" placeholder="Örn: Kod Denetleyici, Yazım Editörü...">
+            </div>
+            <div class="form-group">
+                <label>Görev:</label>
+                <textarea id="modal-task" rows="3" placeholder="Ajanın yapacağı görevi açıkla..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Workspace:</label>
+                <input id="modal-workspace" type="text" value="C:\Users\YSG\Desktop\seyahatname">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" onclick="closeModal()">İptal</button>
+                <button class="btn btn-create" onclick="createAgentFromModal()">🚀 Oluştur</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Modülleri -->
+    <script src="js/ws-client.js?v=1.0.2"></script>
+    <script src="js/state-store.js?v=1.0.2"></script>
+    <script src="js/agent-map.js?v=1.0.2"></script>
+    <script src="js/sidebar.js?v=1.0.2"></script>
+    <script src="js/permissions.js?v=1.0.2"></script>
+    <script src="js/activity-stream.js?v=1.0.2"></script>
+    <script src="js/metrics.js?v=1.0.2"></script>
+    <script src="js/app.js?v=1.0.2"></script>
+</body>
+</html>

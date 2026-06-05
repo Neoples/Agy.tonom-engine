@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+state/*.log
+state/state.json
+.agents/
+.gemini/
+.idea/
+.vscode/
+venv/
+.env

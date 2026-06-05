@@ -1,5 +1,9 @@
 # 🤖 Autonom Engine v2 (Faz 3)
 
+> [!WARNING]
+> **ÖNEMLİ UYARI: DESTEK VE GÜNCELLEME YOKTUR**
+> Bu proje tamamen olduğu gibi (AS-IS) yayınlanmıştır. Herhangi bir güncelleme, bakım, hata düzeltme veya teknik destek verilmeyecektir. Soru, talep veya hata bildirimleri için lütfen iletişim kurmayınız. Depo salt okunur (read-only) mantığıyla paylaşılmıştır.
+
 Autonom Engine, IDE ve komut satırı araçlarıyla (CLI) tam entegre çalışan, dinamik hiyerarşik çoklu ajan (multi-agent) orkestrasyon motoru ve web tabanlı modern kontrol panelidir. 
 
 Ajanların durumlarını, araç (tool) çağrılarını ve aralarındaki mesajlaşmaları gerçek zamanlı olarak izlemenizi, manuel onay/red süreçlerini yönetmenizi ve hiyerarşi kurallarını işletmenizi sağlar.
